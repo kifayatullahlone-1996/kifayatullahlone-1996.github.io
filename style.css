@@ -1,0 +1,278 @@
+/* General Body Styles */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px; /* keeps section headings clear of the sticky header */
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 80%;
+    max-width: 1100px;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    background: #2c3e50;
+    color: #ffffff;
+    padding-top: 20px;
+    min-height: 70px;
+    border-bottom: #77aaff 3px solid;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: box-shadow 0.3s ease, padding 0.3s ease, min-height 0.3s ease;
+}
+
+header.is-scrolled {
+    padding-top: 10px;
+    min-height: 54px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+header h1 {
+    float: left;
+    margin: 0;
+    padding: 0;
+    font-size: 1.5em;
+    transition: font-size 0.3s ease;
+}
+
+header.is-scrolled h1 {
+    font-size: 1.25em;
+}
+
+header nav {
+    float: right;
+    margin-top: 10px;
+}
+
+header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+header li {
+    display: inline;
+    padding: 0 15px;
+}
+
+header a {
+    position: relative;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    padding-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+header a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #77aaff;
+    transition: width 0.25s ease;
+}
+
+header a:hover {
+    color: #77aaff;
+    font-weight: bold;
+}
+
+header a:hover::after {
+    width: 100%;
+}
+
+/* Active nav link, set on click/scroll by main.js */
+header li a.active {
+    color: #77aaff;
+    font-weight: bold;
+}
+
+header li a.active::after {
+    width: 100%;
+}
+
+/* Hero Section */
+#hero {
+    min-height: 400px;
+    background: #34495e; /* Darker blue-gray */
+    color: #ffffff;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#hero h2 {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+#hero p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    color: #ffffff;
+    background: #77aaff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    background: #5588dd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Section Styling */
+.section-padding {
+    padding: 40px 0;
+}
+
+.section-padding h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    font-size: 2.5em;
+}
+
+.section-padding ul {
+    list-style: disc;
+    margin-left: 20px;
+}
+
+.section-padding ul li {
+    margin-bottom: 10px;
+}
+
+.bg-light {
+    background: #e2e6ea;
+}
+
+/* Scroll-reveal animation, toggled by main.js via IntersectionObserver */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* About Section - profile image layout */
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-photo {
+    flex: 0 0 auto;
+}
+
+.about-photo img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(44, 62, 80, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.about-photo img:hover {
+    transform: scale(1.03);
+}
+
+.about-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Publications - subtle card treatment for list items */
+#publications ul li {
+    list-style: none;
+    margin: 0 0 12px 0;
+    padding: 14px 18px;
+    background: #ffffff;
+    border-radius: 6px;
+    border-left: 3px solid #77aaff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#publications ul li:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#publications ul {
+    margin-left: 0;
+}
+
+/* Footer Styles */
+footer {
+    padding: 20px;
+    margin-top: 20px;
+    color: #ffffff;
+    background-color: #2c3e50;
+    text-align: center;
+}
+
+footer a {
+    color: #77aaff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal,
+    header,
+    header h1,
+    .btn,
+    .about-photo img,
+    #publications ul li {
+        transition: none !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
