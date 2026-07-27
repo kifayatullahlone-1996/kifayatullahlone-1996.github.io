@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Kifayat Ullah Lone · Mathematics · Academic Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0b1a2e;
+            --navy-light: #132b44;
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --cream: #f8f6f0;
+            --white: #ffffff;
+            --gray-100: #f1f0ed;
+            --gray-200: #e4e2dc;
+            --gray-600: #5a5a5a;
+            --gray-700: #3d3d3d;
+            --text: #1e1e1e;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text);
+            background: var(--cream);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        a {
+            color: var(--navy);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* ===== REVEAL ANIMATION ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+        }
+
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--white);
+        }
+
+        header h1 span {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+        }
+
+        nav ul li a {
+            color: var(--gray-200);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color var(--transition), color var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--white);
+            border-bottom-color: var(--gold);
+        }
+
+        nav ul li a.active {
+            border-bottom-color: var(--gold);
+            color: var(--white);
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 80px 0 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        #hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .hero-text h2 .gold {
+            color: var(--gold);
+        }
+
+        .hero-text .subhead {
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 0.03em;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 520px;
+            margin-bottom: 28px;
+            line-height: 1.8;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badges span {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gold-light);
+            letter-spacing: 0.02em;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 36px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #dbb95a;
+            color: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 168, 76, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 32px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: none;
+            transform: translateY(-2px);
+        }
+
+        .hero-photo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-photo .photo-frame {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            padding: 4px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-photo .photo-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--navy);
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--navy-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section-padding {
+            padding: 72px 0;
+        }
+
+        .section-padding.bg-light {
+            background: var(--white);
+        }
+
+        .section-padding.bg-cream {
+            background: var(--cream);
+        }
+
+        .section-padding.bg-dark {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .section-padding.bg-dark h2 {
+            color: var(--white);
+        }
+
+        .section-padding.bg-dark p,
+        .section-padding.bg-dark li {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 36px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 56px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        h2.centered {
+            display: block;
+            text-align: center;
+        }
+
+        h2.centered::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h3 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 28px 0 12px;
+            color: var(--navy);
+        }
+
+        .bg-dark h3 {
+            color: var(--gold-light);
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 48px;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            box-shadow: var(--shadow);
+            transition: box-shadow var(--transition), transform var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+
+        .card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .card .meta {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .card p,
+        .card li {
+            font-size: 0.95rem;
+            color: var(--gray-700);
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            padding: 3px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .card ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .bg-dark .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .bg-dark .card h4 {
+            color: var(--gold-light);
+        }
+
+        .bg-dark .card p,
+        .bg-dark .card li {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .bg-dark .card .meta {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .about-photo {
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-photo .frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            padding: 4px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-photo .frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: var(--cream);
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+            color: var(--gray-700);
+        }
+
+        .about-text .highlight {
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        /* ===== PUBLICATIONS ===== */
+        .pub-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pub-list li {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .pub-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pub-list .pub-number {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.85rem;
+            min-width: 28px;
+            font-family: var(--font-serif);
+        }
+
+        .pub-list .pub-content {
+            flex: 1;
+        }
+
+        .pub-list .pub-content strong {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .pub-list .pub-content .journal {
+            font-style: italic;
+            color: var(--gray-600);
+        }
+
+        .pub-list .pub-content .year {
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+
+        .pub-list .pub-content .doi {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        .pub-list .pub-content .doi a {
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .pub-list .pub-content .doi a:hover {
+            color: var(--gold);
+        }
+
+        .bg-dark .pub-list li {
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .bg-dark .pub-list .pub-content strong {
+            color: var(--gold-light);
+        }
+
+        .bg-dark .pub-list .pub-content .journal {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== PRESENTATIONS ===== */
+        .presentation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 32px;
+        }
+
+        .presentation-grid .pres-item {
+            padding: 6px 0;
+            font-size: 0.95rem;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .presentation-grid .pres-item .pres-year {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.8rem;
+            min-width: 42px;
+            font-family: var(--font-serif);
+        }
+
+        .bg-dark .presentation-grid .pres-item {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ===== SKILLS TAGS ===== */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-top: 6px;
+        }
+
+        .tags .tag {
+            background: rgba(201, 168, 76, 0.12);
+            color: var(--navy);
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .bg-dark .tags .tag {
+            background: rgba(201, 168, 76, 0.15);
+            color: var(--gold-light);
+            border-color: rgba(201, 168, 76, 0.2);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-info .label {
+            font-weight: 500;
+            color: var(--gray-600);
+            display: inline-block;
+            min-width: 80px;
+        }
+
+        .contact-info a {
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            color: var(--gold);
+        }
+
+        .contact-ids {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-top: 12px;
+        }
+
+        .contact-ids .id-item {
+            font-size: 0.85rem;
+            background: var(--white);
+            padding: 4px 16px;
+            border-radius: 40px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-ids .id-item strong {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .bg-dark .contact-ids .id-item {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .bg-dark .contact-ids .id-item strong {
+            color: var(--gold-light);
+        }
+
+        /* ===== RECOMMENDATIONS ===== */
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .recommendation-grid .rec-card {
+            background: var(--white);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gold);
+        }
+
+        .recommendation-grid .rec-card .rec-name {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .recommendation-grid .rec-card .rec-title {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .recommendation-grid .rec-card .rec-contact {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            margin-top: 4px;
+        }
+
+        .recommendation-grid .rec-card .rec-contact a {
+            color: var(--navy);
+        }
+
+        .recommendation-grid .rec-card .rec-contact a:hover {
+            color: var(--gold);
+        }
+
+        .bg-dark .recommendation-grid .rec-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: var(--gold);
+        }
+
+        .bg-dark .recommendation-grid .rec-card .rec-name {
+            color: var(--gold-light);
+        }
+
+        .bg-dark .recommendation-grid .rec-card .rec-title {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .bg-dark .recommendation-grid .rec-card .rec-contact {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .bg-dark .recommendation-grid .rec-card .rec-contact a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .bg-dark .recommendation-grid .rec-card .rec-contact a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 28px 0;
+            border-top: 2px solid var(--gold);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--gold-light);
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            #hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .hero-photo .photo-frame {
+                width: 200px;
+                height: 200px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-photo .frame {
+                width: 160px;
+                height: 160px;
+            }
+
+            .grid-2col,
+            .grid-3col,
+            .contact-grid,
+            .recommendation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .presentation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header .container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .hero-text h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 18px;
+            }
+
+            .section-padding {
+                padding: 48px 0;
+            }
+
+            .hero-text h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-text .subhead {
+                font-size: 0.95rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .pub-list li {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .contact-ids .id-item {
+                font-size: 0.75rem;
+                padding: 2px 12px;
+            }
+
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container">
+            <h1>Dr. Kifayat <span>Ullah</span> Lone</h1>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#teaching">Teaching</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-text">
+                <div class="subhead">Mathematician · Fractal Geometer · Educator</div>
+                <h2>Exploring the <span class="gold">Fractal</span> Nature of Mathematics</h2>
+                <p>
+                    Dr. Kifayat Ullah Lone is a research-driven mathematician specializing in
+                    <strong>Fractal Geometry</strong>, <strong>Iterated Function Systems</strong>,
+                    and <strong>Generalized Metric Spaces</strong>. He bridges pure mathematics
+                    with real-world applications in Machine Learning, AI, and Mathematical Ecology.
+                </p>
+                <div class="hero-badges">
+                    <span>🏅 SRMIST Gold Medalist</span>
+                    <span>📐 Fractal Analysis</span>
+                    <span>🧮 IFS Theory</span>
+                    <span>🌍 Mathematical Ecology</span>
+                </div>
+                <a href="#publications" class="btn">View Research</a>
+                <a href="#contact" class="btn btn-outline" style="margin-left:12px;">Connect</a>
+            </div>
+            <div class="hero-photo">
+                <div class="photo-frame">
+                    <img src="profile.jpg" alt="Dr. Kifayat Ullah Lone">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section-padding bg-cream reveal">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-photo">
+                    <div class="frame">
+                       <img src="profile.jpg" alt="Dr. Kifayat Ullah Lone">
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p>
+                        <span class="highlight">Dr. Kifayat Ullah Lone</span> is a mathematician with a Ph.D. from
+                        SRM Institute of Science and Technology, Chennai, specializing in
+                        <strong>Fractal Geometry</strong>, <strong>Iterated Function Systems (IFS)</strong>,
+                        and <strong>Generalized Metric Spaces</strong>. His doctoral thesis,
+                        <em>"Exploring Iterated Function Systems of Generalized Contractions in the
+                        Realm of Generalized Metric Spaces"</em>, introduced novel frameworks that
+                        bridge fixed-point theory with fractal construction.
+                    </p>
+                    <p>
+                        With a growing interest in the application of fractal theory to
+                        <strong>Machine Learning</strong>, <strong>Artificial Intelligence</strong>,
+                        and <strong>Mathematical Ecology</strong>, Dr. Lone is committed to
+                        interdisciplinary research that translates pure mathematics into
+                        impactful solutions. He has been recognized with multiple Gold Medals
+                        for research excellence and is an active member of the
+                        <em>Indian Society for Mathematical Modeling and Computer Simulations</em>
+                        and the <em>International Society in Quantization, Geometry, and Dynamics</em>.
+                    </p>
+                    <p>
+                        A dedicated educator, Dr. Lone has taught postgraduate courses in
+                        <strong>Linear Algebra</strong>, <strong>Topology</strong>,
+                        <strong>Functional Analysis</strong>, and <strong>Measure Theory</strong>,
+                        and engineering mathematics at the undergraduate level. He currently
+                        serves as Assistant Professor at <strong>Chandigarh University</strong>
+                        and shares his passion for mathematics through his YouTube channel,
+                        <strong>Desk of Mathematics</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESEARCH INTERESTS ===== -->
+    <section id="research" class="section-padding bg-light reveal">
+        <div class="container">
+            <h2 class="centered">Research Interests</h2>
+            <div class="grid-3col" style="margin-top:8px;">
+                <div class="card" style="text-align:center;">
+                    <h4>🧩 Fractal Analysis</h4>
+                    <p>Iterated Function Systems, attractor theory, fractal dimensions, and self-similar structures in generalized metric spaces.</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <h4>📐 Fixed Point Theory</h4>
+                    <p>Cyclic contractions, Meir–Keeler contractions, Kannan-type mappings, and their applications in IFS and dynamical systems.</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <h4>🌍 Mathematical Ecology</h4>
+                    <p>Harvesting models, population dynamics, and the application of fractal methods to ecological and seismological data.</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <h4>🤖 AI &amp; Machine Learning</h4>
+                    <p>Fractal-based feature extraction, dimensionality reduction, and the integration of geometric methods in neural architectures.</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <h4>📊 Seismology</h4>
+                    <p>Fractal analysis of seismic time series, earthquake prediction models, and the use of IFS in geophysical data interpretation.</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <h4>🧮 Generalized Metric Spaces</h4>
+                    <p>G-metric spaces, Branciari b-metric spaces, D-symmetric spaces, and the development of non-conventional attractor frameworks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PUBLICATIONS ===== -->
+    <section id="publications" class="section-padding bg-cream reveal">
+        <div class="container">
+            <h2>Selected Publications</h2>
+            <ul class="pub-list">
+                <li>
+                    <span class="pub-number">1.</span>
+                    <div class="pub-content">
+                        <strong>Ullah, K.</strong> and Katiyar, S.K. (2022).
+                        Cyclic weak φ iterated function system.
+                        <span class="journal">Topological Algebra and its Applications</span>,
+                        <span class="year">10(1)</span>, pp.161–166.
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-number">2.</span>
+                    <div class="pub-content">
+                        <strong>Ullah, K.</strong> and Katiyar, S.K. (2023).
+                        Generalized G-Hausdorff space and applications in fractals.
+                        <span class="journal">Chaos, Solitons &amp; Fractals</span>,
+                        <span class="year">174</span>, p.113819.
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-number">3.</span>
+                    <div class="pub-content">
+                        <strong>Ullah, K.</strong>, Mir, D.J. and Katiyar, S.K. (2025).
+                        Compact Topological ordered Groups and fractal.
+                        <span class="journal">Journal of Analysis</span>,
+                        <span class="year">2025</span>.
+                        <div class="doi">doi: <a href="https://doi.org/10.1007/s41478-025-00929-2" target="_blank">10.1007/s41478-025-00929-2</a></div>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-number">4.</span>
+                    <div class="pub-content">
+                        Hemalatha, K., Kumar, S., Ahamad, S. and <strong>Lone, K.U.</strong> (2025).
+                        Effect of point source on the SH wave propagation in a functionally graded piezoelectric structure: Green's function approach.
+                        <span class="journal">Mechanics of Solids</span>.
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-number">5.</span>
+                    <div class="pub-content">
+                        <strong>Ullah, K.</strong> and Katiyar, S.K. (2025).
+                        Cyclic α-Meir Keeler Contraction and Iterated Function System on Branciari b-metric Spaces.
+                        <span class="journal">Journal of Difference Equations and Applications</span>.
+                        <div class="doi">doi: <a href="https://doi.org/10.1080/10236198.2026.2626426" target="_blank">10.1080/10236198.2026.2626426</a></div>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-number">6.</span>
+                    <div class="pub-content">
+                        <strong>Ullah, K.</strong>, Katiyar, S.K. &amp; Noorwali, M. (2026).
+                        D-Symmetric Space: A New Approach to Non-Conventional Attractors.
+                        <span class="journal">Complex Analysis and Operator Theory</span>,
+                        <span class="year">20</span>, p.75.
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-number">7.</span>
+                    <div class="pub-content">
+                        <strong>Ullah, K.</strong> and Katiyar, S.K. (2025).
+                        Generalized Fractal Construction Using G-Meir-Keeler Iterated Function System in G-Metric Space.
+                        <span class="journal">Journal of Applied Mathematics and Informatics</span>
+                        <span style="color:var(--gray-600);">(Communicated).</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-number">8.</span>
+                    <div class="pub-content">
+                        Mir, D.J., <strong>Ullah, K.</strong>, Irfan, M. and Bhat, A.H.
+                        Algebraic Semigroup Completion Using Denoising Autoencoders.
+                        <span class="journal">Computational and Intelligent Systems</span>, De Gruyter.
+                    </div>
+                </li>
+            </ul>
+            <p style="margin-top:20px; font-size:0.95rem; color:var(--gray-600);">
+                For a complete list, please refer to
+                <a href="https://www.scopus.com/authid/detail.uri?authorId=59740865500" target="_blank">Scopus</a>,
+                <a href="https://orcid.org/0000-0003-3058-2091" target="_blank">ORCID</a>, or
+                <a href="https://www.webofscience.com/wos/author/record/NTQ-8780-2025" target="_blank">Web of Science</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== TEACHING ===== -->
+    <section id="teaching" class="section-padding bg-light reveal">
+        <div class="container">
+            <h2>Teaching &amp; Academic Service</h2>
+            <div class="grid-2col">
+                <div>
+                    <h3>Courses Taught</h3>
+                    <div class="card">
+                        <h4>Postgraduate</h4>
+                        <ul>
+                            <li>Linear Algebra</li>
+                            <li>Topology</li>
+                            <li>Functional Analysis</li>
+                            <li>Measure Theory</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="margin-top:16px;">
+                        <h4>Undergraduate &amp; Engineering</h4>
+                        <ul>
+                            <li>Engineering Mathematics – I</li>
+                            <li>Engineering Mathematics – II</li>
+                            <li>Discrete Mathematics</li>
+                            <li>Real Analysis</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <h3>Academic Positions</h3>
+                    <div class="card" style="margin-bottom:12px;">
+                        <h4>Assistant Professor</h4>
+                        <div class="meta">Chandigarh University · June 2025 – Present</div>
+                    </div>
+                    <div class="card" style="margin-bottom:12px;">
+                        <h4>Assistant Professor (CDOE)</h4>
+                        <div class="meta">Chandigarh University · Feb 2024 – June 2025</div>
+                    </div>
+                    <div class="card" style="margin-bottom:12px;">
+                        <h4>Lecturer</h4>
+                        <div class="meta">Govt. Higher Secondary School, Kothibagh, Srinagar · Oct 2023 – Feb 2024</div>
+                    </div>
+                    <div class="card" style="margin-bottom:12px;">
+                        <h4>Subject Matter Expert</h4>
+                        <div class="meta">Physics Wallah Ed-Tech · July 2023 – Nov 2023</div>
+                    </div>
+                    <div class="card">
+                        <h4>Teacher</h4>
+                        <div class="meta">Sheikh Ali Mission High School, Khonmoh · 2017 – 2018</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:40px;">
+                <h3>YouTube Channel</h3>
+                <div class="card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+                    <div>
+                        <h4 style="margin:0;">Desk of Mathematics</h4>
+                        <p style="margin:4px 0 0; color:var(--gray-600);">
+                            Sharing advanced mathematics lessons, problem-solving walkthroughs,
+                            and research insights for students and enthusiasts worldwide.
+                        </p>
+                    </div>
+                    <a href="https://www.youtube.com/@DeskofMathematics" target="_blank" class="btn" style="white-space:nowrap;">
+                        ▶ Visit Channel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AWARDS & SKILLS ===== -->
+    <section id="awards" class="section-padding bg-cream reveal">
+        <div class="container">
+            <div class="grid-2col">
+                <div>
+                    <h2>Awards &amp; Honors</h2>
+                    <div class="card" style="margin-bottom:12px;">
+                        <h4>🏅 SRMIST Research Day Gold Medal</h4>
+                        <div class="meta">2020 · SRM Institute of Science and Technology</div>
+                    </div>
+                    <div class="card" style="margin-bottom:12px;">
+                        <h4>🏅 SRMIST Research Day Gold Medal</h4>
+                        <div class="meta">2021 · SRM Institute of Science and Technology</div>
+                    </div>
+                    <div class="card">
+                        <h4>📝 GATE 2023 Qualified</h4>
+                        <div class="meta">Graduate Aptitude Test in Engineering</div>
+                    </div>
+                </div>
+                <div>
+                    <h2>Professional Memberships</h2>
+                    <div class="card" style="margin-bottom:12px;">
+                        <h4>Indian Society for Mathematical Modeling and Computer Simulations</h4>
+                    </div>
+                    <div class="card">
+                        <h4>International Society in Quantization, Geometry, and Dynamics (ISQGD)</h4>
+                    </div>
+                    <div style="margin-top:24px;">
+                        <h3>Technical Skills</h3>
+                        <div class="tags">
+                            <span class="tag">MATLAB</span>
+                            <span class="tag">LaTeX</span>
+                            <span class="tag">Python (Basic)</span>
+                            <span class="tag">MS Office</span>
+                            <span class="tag">Academic Writing</span>
+                            <span class="tag">Research Management</span>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px;">
+                        <h3>Languages</h3>
+                        <div class="tags">
+                            <span class="tag">English · Professional</span>
+                            <span class="tag">Urdu · Native</span>
+                            <span class="tag">Kashmiri · Mother Tongue</span>
+                            <span class="tag">Arabic · Beginner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRESENTATIONS ===== -->
+    <section id="presentations" class="section-padding bg-light reveal">
+        <div class="container">
+            <h2 class="centered">Conference &amp; Seminar Presentations</h2>
+            <div class="presentation-grid">
+                <div class="pres-item"><span class="pres-year">2019</span> A Fractional Rational Cubic Trigonometric Coalescence Hidden Variable Fractal Interpolation Function · SRMIST Research Day</div>
+                <div class="pres-item"><span class="pres-year">2020</span> Shape Preserving Self-Referential and Non-Self-Referential Rational Trigonometric Fractal Functions · SRMIST Research Day</div>
+                <div class="pres-item"><span class="pres-year">2021</span> Fixed point result of Cyclic ψ-Kannan contraction in b-metric space · SRMIST Research Day</div>
+                <div class="pres-item"><span class="pres-year">2022</span> Cyclic Reich Chatterjia contraction and iterated function system · SRMIST Research Day</div>
+                <div class="pres-item"><span class="pres-year">2022</span> Cyclic Reich-Chatterjea contraction and iterated function system · ICMTA-2022, SRM IST</div>
+                <div class="pres-item"><span class="pres-year">2022</span> Cyclic α-Meir-Keeler contraction and iterated function system on Branciari b-metric Spaces · IIT Roorkee</div>
+                <div class="pres-item"><span class="pres-year">2024</span> Generalised G-Hausdorff space and Applications in Fractals · CFAF 2024, IIIT Allahabad</div>
+                <div class="pres-item"><span class="pres-year">2025</span> D-Symmetric space and Fractals · MACMAS 2025, Malankara Catholic College</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATES & WORKSHOPS ===== -->
+    <section id="certificates" class="section-padding bg-cream reveal">
+        <div class="container">
+            <div class="grid-2col">
+                <div>
+                    <h2>Certificates</h2>
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">📜 Diploma in Computer Applications</li>
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">📜 Diploma in Electronics Repair</li>
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">📜 Diploma in Urdu Language</li>
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">📜 University Teaching · The University of Hong Kong (Coursera)</li>
+                        <li style="padding:6px 0;">📜 Programming for Everybody (Python) · University of Michigan (Coursera)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Workshops</h2>
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">🔭 Astronomy Planetarium Workshop</li>
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">🇮🇳 National Integration · DIET Srinagar</li>
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">🧮 Algebra &amp; Analysis Workshop · SRMIST</li>
+                        <li style="padding:6px 0; border-bottom:1px solid var(--gray-200);">🌐 Fractals and their applications in Science and Engineering (Webinar)</li>
+                        <li style="padding:6px 0;">📐 Formal Languages and Automata Theory · SRMIST</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG & MEDIA ===== -->
+    <section id="media" class="section-padding bg-light reveal">
+        <div class="container">
+            <h2 class="centered">Blog &amp; Media</h2>
+            <div class="grid-2col" style="margin-top:8px;">
+                <div class="card">
+                    <h4>📝 Online Education and Mathematics</h4>
+                    <p style="font-size:0.95rem; color:var(--gray-600);">Bridging the Gap for Effective Learning</p>
+                </div>
+                <div class="card">
+                    <h4>📝 Will Kashmir's Decline in Mathematics Cost Its Future in AI &amp; ML?</h4>
+                    <p style="font-size:0.95rem; color:var(--gray-600);">A critical look at mathematics education in the region.</p>
+                </div>
+                <div class="card">
+                    <h4>📝 The Growing Relevance of Mathematics in Modern Life</h4>
+                    <p style="font-size:0.95rem; color:var(--gray-600);">Why mathematical literacy matters more than ever.</p>
+                </div>
+                <div class="card">
+                    <h4>📝 The Lantern Keepers</h4>
+                    <p style="font-size:0.95rem; color:var(--gray-600);">The Timeless Role of Teachers in Islamic Civilisation.</p>
+                    <div style="font-size:0.8rem; color:var(--gray-600); margin-top:4px;">Published in <em>The Kashmir Frontier</em> · 20 Jan 2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RECOMMENDATIONS ===== -->
+    <section id="recommendations" class="section-padding bg-dark reveal">
+        <div class="container">
+            <h2 class="centered" style="color:var(--white);">Recommendations</h2>
+            <div class="recommendation-grid">
+                <div class="rec-card">
+                    <div class="rec-name">Dr. Arya Kumar Bedabrata Chand</div>
+                    <div class="rec-title">Professor, Department of Mathematics, IIT Madras</div>
+                    <div class="rec-contact">📧 chand@iitm.ac.in · 📞 044-2257 4629</div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-name">Dr. Saurabh Kumar Katiyar</div>
+                    <div class="rec-title">Assistant Professor, Department of Mathematics, NIT Jalandhar</div>
+                    <div class="rec-contact">📧 katiyarsk@nitj.ac.in · 📞 +91 6380062092</div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-name">Dr. Santosh Kumar</div>
+                    <div class="rec-title">Associate Professor, Department of Mathematics, SRMIST Chennai</div>
+                    <div class="rec-contact">📧 santoshh@srmsit.edu.in · 📞 +91 7352611335</div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-name">Dr. Visalakshi Vairavan</div>
+                    <div class="rec-title">Assistant Professor, C. Kandaswami Naidu College for Women</div>
+                    <div class="rec-contact">📧 visalsenthil86@gmail.com · 📞 +91 9789389293</div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-name">Dr. Mudasir Younis</div>
+                    <div class="rec-title">Assistant Professor, Department of Mathematics, Sakarya University, Turkey</div>
+                    <div class="rec-contact">📧 myounis@sakarya.edu.tr</div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-name">Dr. Aliya Syed Malik</div>
+                    <div class="rec-title">Assistant Professor, Department of Statistics, University of Kashmir</div>
+                    <div class="rec-contact">📧 aaliyasayeed2@gmail.com</div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-name">Dr. Srijannani Anurag Prasad</div>
+                    <div class="rec-title">Associate Professor, Department of Mathematics, IIT Tirupati</div>
+                    <div class="rec-contact">📧 srijannani@iittp.ac.in</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section-padding bg-cream reveal">
+        <div class="container">
+            <h2 class="centered">Connect with Me</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p><span class="label">📧 Email</span> <a href="mailto:kifayatullahone@gmail.com">kifayatullahone@gmail.com</a></p>
+                    <p><span class="label">📱 Phone</span> <a href="tel:+919682669963">+91 96826 69963</a></p>
+                    <p><span class="label">🔗 LinkedIn</span> <a href="https://www.linkedin.com/in/dr-kifayat-ullah-lone-36468a170/" target="_blank">Dr. Kifayat Ullah Lone</a></p>
+                    <p><span class="label">▶ YouTube</span> <a href="https://www.youtube.com/@DeskofMathematics" target="_blank">Desk of Mathematics</a></p>
+                    <div style="margin-top:20px;">
+                        <h4 style="font-family:var(--font-serif); font-weight:600; color:var(--navy);">Research Profiles</h4>
+                        <div class="contact-ids">
+                            <span class="id-item"><strong>ORCID</strong> 0000-0003-3058-2091</span>
+                            <span class="id-item"><strong>Scopus</strong> 59740865500</span>
+                            <span class="id-item"><strong>WOS</strong> NTQ-8780-2025</span>
+                            <span class="id-item"><strong>Vidwan</strong> 586254</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card" style="background:var(--navy); color:var(--white); border:none;">
+                        <h4 style="color:var(--gold-light);">Let's Collaborate</h4>
+                        <p style="color:rgba(255,255,255,0.8);">
+                            I am always open to interdisciplinary research collaborations,
+                            postdoctoral opportunities, and faculty positions at world-class
+                            institutions. If you are interested in fractal analysis, fixed-point
+                            theory, or their applications, feel free to reach out.
+                        </p>
+                        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-top:8px;">
+                            <strong style="color:var(--gold-light);">📍</strong> Currently based in Chandigarh, India
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <span>&copy; 2026 Dr. Kifayat Ullah Lone · All rights reserved.</span>
+            <span>
+                <a href="https://orcid.org/0000-0003-3058-2091" target="_blank">ORCID</a> ·
+                <a href="https://www.scopus.com/authid/detail.uri?authorId=59740865500" target="_blank">Scopus</a> ·
+                <a href="https://www.linkedin.com/in/dr-kifayat-ullah-lone-36468a170/" target="_blank">LinkedIn</a>
+            </span>
+        </div>
+    </footer>
+
+    <!-- ===== REVEAL ON SCROLL ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -20px 0px'
+            });
+
+            reveals.forEach(el => observer.observe(el));
+
+            // Smooth nav highlight
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const sections = document.querySelectorAll('section[id]');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const top = section.offsetTop - 120;
+                    if (window.scrollY >= top) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
